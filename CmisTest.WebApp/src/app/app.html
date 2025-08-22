@@ -1,0 +1,43 @@
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
+<!-- * * * * * * * to get started with your project! * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
+<main class="main">
+  <form [formGroup]="crosswordForm" (ngSubmit)="onSubmit()" class="crossword-form">
+    <div class="input-form">
+      <label >Počet sloupců:</label>
+      <input id="columns" type="number" formControlName="columns" />
+    </div>
+    <div class="input-form">
+      <label >Počet řádků:</label>
+      <input id="rows" type="number" formControlName="rows" />
+    </div>
+    <div class="input-form">
+      <label>Sem napište matici znaků:</label>
+      <p class="description">se zadaného řetězce se vezmou pouze znaky české abecedy a čárky. podle čárek se pak odddělí jednotlivá symboly matice. Počet symbolů musí odpovídat počtu řádků krát počet sloupců</p>
+      <textarea id="matrix" rows="10" cols="30" formControlName="matrix"></textarea>
+    </div>
+    <div class="input-form">
+      <label>Slova v osmisměrce:</label>
+      <p class="description">se zadaného řetězce se vezmou pouze znaky české abecedy a čárky. podle čárek se pak odddělí jednotlivá slova</p>
+      <textarea id="wordsText" rows="10" cols="30" formControlName="wordsText"></textarea>
+    </div>
+    <button type="submit" [disabled]="crosswordForm.invalid">Odeslat</button>
+  </form>
+  @if(solvedCrosswordData && crosswordData ) {
+  <div class="solved-crossword-layout">
+
+    <div class="solved-crossword-view">
+      <solved-crossword [crosswordData]="crosswordData!" [solvedCrossword]="solvedCrosswordData!" />
+
+    </div>
+  </div>
+  }
+</main>
+
+<router-outlet />

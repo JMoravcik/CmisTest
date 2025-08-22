@@ -1,0 +1,38 @@
+<svg [attr.viewBox]="getViewBox()">
+  @for (row of this.crosswordData().crosswordMatrix; track row; let rowNumber = $index)
+  {
+    @for (field of row; track field; let columnNumber = $index)
+    {
+      <rect
+            [attr.x]="getX(columnNumber)"
+            [attr.y]="getY(rowNumber)"
+            [attr.width]="fieldWidth"
+            [attr.height]="fieldHeight"
+            fill="#EDE8D0" stroke="black" stroke-width="1" />
+      <text
+            [attr.x]="getTextX(columnNumber)"
+            [attr.y]="getTextY(rowNumber)"
+            fill="black" stroke="black" font-size="30"
+            >{{field}}</text>
+    }
+  }
+  @for (wordPath of getWordPaths(); track wordPath)
+  {
+    <path
+          [attr.d]="wordPath"
+          stroke="red"
+          fill="transparent"
+          stroke-width="3"
+          />
+  }
+  @for (solvedCharacter of getSolvedCharacters(); track solvedCharacter)
+  {
+    <path
+          [attr.d]="solvedCharacter"
+          stroke="green"
+          fill="transparent"
+          stroke-width="3"
+          />
+  }
+</svg>
+<div class="secret"> tajenka: <p class="secret-string">{{getSolvedString()}}</p> </div>
