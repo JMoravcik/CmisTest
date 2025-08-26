@@ -13,6 +13,7 @@ public class CrosswordSolver : ICrosswordSolver
     
     public SolvedCrosswordData SolveCrossword(CrosswordData crosswordData)
     {
+        crosswordData.Words.Sort();
         var result = new SolvedCrosswordData()
         {
             SolvedCharacters = new(),
@@ -139,7 +140,8 @@ public class CrosswordSolver : ICrosswordSolver
 
     private SolvedWordData? CheckForWords(SolveCrosswordContext context, int row, int column, int rowMovement, int columnMovement, SolvedWordDirectionEnum direction)
     {
-
+        int wordMatrixLength = 0;
+        SolvedWordData? wordData = null;
         foreach (var word in context.SolvedCrosswordData.SolvedWords)
         {
             if (word.DirectionEnum != null)
@@ -147,14 +149,19 @@ public class CrosswordSolver : ICrosswordSolver
 
             if (IsWordsPosition(context, word.Word, row, column, rowMovement, columnMovement, out var matrixLength))
             {
-                word.DirectionEnum = direction;
-                word.StartColumn = column;
-                word.StartRow = row;
-                word.MatrixLength = matrixLength;
-                return word;
+                wordMatrixLength = matrixLength;
+                wordData = word;
             }
         }
-        return null;
+
+        if (wordData != null)
+        {
+            wordData.DirectionEnum = direction;
+            wordData.StartColumn = column;
+            wordData.StartRow = row;
+            wordData.MatrixLength = wordMatrixLength;
+        }
+        return wordData;
     }
 
     private bool IsWordsPosition(SolveCrosswordContext context, string word, int row, int column, int rowMovement, int columnMovement, out int matrixLength)
